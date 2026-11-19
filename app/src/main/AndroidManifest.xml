@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 인터넷 사용 권한 -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -12,15 +14,58 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.LastBite">
+
+        <!-- 로그인 및 회원가입 -->
+        <activity
+            android:name=".ui.login.LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.login.SignupActivity"
+            android:exported="false" />
+
+        <!-- 소비자 메인 화면 -->
+        <activity
+            android:name=".ui.home.HomeActivity"
+            android:exported="false" />
+
+        <!-- 상품 상세 화면 -->
+        <activity
+            android:name=".ui.product.ProductDetailActivity"
+            android:exported="false" />
+
+        <!-- 예약 내역 화면 -->
+        <activity
+            android:name=".ui.reservation.ReservationActivity"
+            android:exported="false" />
+
+        <!-- 판매자 메인 화면 -->
+        <activity
+            android:name=".ui.seller.SellerActivity"
+            android:exported="false" />
+
+        <!-- 판매자 상품 등록 화면 -->
+        <activity
+            android:name=".ui.seller.ProductRegisterActivity"
+            android:exported="false" />
+
+        <!-- 판매자 픽업 처리 화면 -->
+        <activity
+            android:name=".ui.seller.PickupActivity"
+            android:exported="false" />
+
+        <!-- 앱 시작 화면 -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
+
     </application>
 
 </manifest>
