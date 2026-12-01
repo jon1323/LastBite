@@ -1,5 +1,30 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand -->
+    <color name="lastbite_primary">#356B45</color>
+    <color name="lastbite_secondary">#E8DCC8</color>
+    <color name="lastbite_accent">#C96B49</color>
+    <color name="lastbite_primary_light">#EDF3E9</color>
+
+    <!-- Background -->
+    <color name="lastbite_background">#FFFFFF</color>
+    <color name="lastbite_surface">#F6F5F0</color>
+    <color name="lastbite_search">#F6F5F0</color>
+
+    <!-- Text -->
+    <color name="lastbite_text">#262626</color>
+    <color name="lastbite_text_secondary">#757575</color>
+    <color name="lastbite_text_white">#FFFFFF</color>
+
+    <!-- Border -->
+    <color name="lastbite_border">#E8E8E8</color>
+
+    <!-- Status -->
+    <color name="lastbite_success">#356B45</color>
+    <color name="lastbite_error">#B94A3C</color>
+    <color name="lastbite_disabled">#BDBDBD</color>
+
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+
 </resources>

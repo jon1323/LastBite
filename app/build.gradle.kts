@@ -36,6 +36,11 @@ android {
 }
 
 dependencies {
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
 // REST API 통신
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
 
