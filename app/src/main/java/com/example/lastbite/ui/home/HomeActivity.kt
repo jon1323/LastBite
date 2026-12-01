@@ -237,6 +237,7 @@ class HomeActivity : AppCompatActivity() {
 
     private fun setupRecyclerView() {
 
+
         productAdapter = ProductAdapter(
             productList.toList()
         ) { product ->
@@ -244,13 +245,23 @@ class HomeActivity : AppCompatActivity() {
             val intent = Intent(
                 this,
                 ProductDetailActivity::class.java
-            )
+            ).apply {
 
-            intent.putExtra("productId", product.id)
-            intent.putExtra("productName", product.name)
+                putExtra("productId", product.id)
+                putExtra("productName", product.name)
+                putExtra("storeName", product.storeName)
+                putExtra("category", product.category)
+                putExtra("description", product.description)
+                putExtra("originalPrice", product.originalPrice)
+                putExtra("discountPrice", product.discountPrice)
+                putExtra("stock", product.stock)
+                putExtra("deadline", product.deadline)
+                putExtra("imageUrl", product.imageUrl)
+            }
 
             startActivity(intent)
         }
+
 
         // 2열 상품 배치
         rvProducts.layoutManager = GridLayoutManager(this, 2)
