@@ -1,20 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp"
-    tools:context=".ui.login.LoginActivity">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="LastBite 로그인"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
-</LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="#F6F5F0" android:clipToPadding="false">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_vertical" android:padding="24dp" android:focusable="true" android:focusableInTouchMode="true">
+<ImageView android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/eh_auth_logo_bg" android:src="@drawable/eh_auth_leaf" android:padding="14dp" android:layout_marginBottom="12dp" android:layout_gravity="center_horizontal" android:contentDescription="LastBite" /><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LastBite" android:textSize="34sp" android:textColor="#356B45" android:textStyle="bold" android:layout_marginBottom="8dp" android:gravity="center" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="회원가입" android:textSize="26sp" android:textColor="#262626" android:textStyle="bold" android:layout_marginBottom="8dp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="이름" android:textSize="14sp" android:textColor="#262626" android:textStyle="normal" android:layout_marginBottom="8dp" />
+<EditText android:id="@+id/name" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginBottom="10dp" android:background="@drawable/eh_auth_field" android:padding="16dp" android:hint="이름을 입력하세요" android:textColor="#262626" android:textColorHint="#757575" android:inputType="textPersonName" android:maxLines="1" android:textSize="16sp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="이메일" android:textSize="14sp" android:textColor="#262626" android:textStyle="normal" android:layout_marginBottom="8dp" />
+<EditText android:id="@+id/email" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginBottom="10dp" android:background="@drawable/eh_auth_field" android:padding="16dp" android:hint="이메일을 입력하세요" android:textColor="#262626" android:textColorHint="#757575" android:inputType="textEmailAddress" android:maxLines="1" android:textSize="16sp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="비밀번호" android:textSize="14sp" android:textColor="#262626" android:textStyle="normal" android:layout_marginBottom="8dp" />
+<EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginBottom="10dp" android:background="@drawable/eh_auth_field" android:padding="16dp" android:hint="8자 이상 입력" android:textColor="#262626" android:textColorHint="#757575" android:inputType="textPassword" android:maxLines="1" android:textSize="16sp" />
+<EditText android:id="@+id/confirm" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginBottom="10dp" android:background="@drawable/eh_auth_field" android:padding="16dp" android:hint="비밀번호 확인" android:textColor="#262626" android:textColorHint="#757575" android:inputType="textPassword" android:maxLines="1" android:textSize="16sp" />
+<CheckBox android:id="@+id/showPassword" android:layout_width="wrap_content" android:layout_height="48dp" android:text="비밀번호 보기" android:textColor="#262626" android:buttonTint="#356B45" android:button="@null" android:drawableStart="@drawable/eh_auth_eye" android:drawablePadding="8dp" android:padding="8dp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="회원 유형" android:textSize="14sp" android:textColor="#262626" android:textStyle="normal" android:layout_marginBottom="8dp" />
+<RadioGroup android:id="@+id/role" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:checkedButton="@+id/consumer"><RadioButton android:id="@+id/consumer" android:layout_width="0dp" android:layout_height="58dp" android:text="소비자" android:textColor="#262626" android:layout_weight="1" android:background="@drawable/eh_auth_role" android:buttonTint="#356B45" android:padding="8dp" android:layout_marginEnd="8dp" /><RadioButton android:id="@+id/seller" android:layout_width="0dp" android:layout_height="58dp" android:text="판매자" android:textColor="#262626" android:layout_weight="1" android:background="@drawable/eh_auth_role" android:buttonTint="#356B45" android:padding="8dp" android:layout_marginEnd="0dp" /></RadioGroup><Button android:id="@+id/signup" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="8dp" android:text="가입하기" android:textColor="#FFFFFF" android:backgroundTint="#356B45" android:textAllCaps="false" />
+<Button android:id="@+id/back" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="8dp" android:text="로그인으로 돌아가기" android:textColor="#356B45" android:backgroundTint="#E8DCC8" android:textAllCaps="false" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="개발용 테스트 인증 · 실제 개인정보 입력 금지" android:textSize="12sp" android:textColor="#757575" android:textStyle="normal" android:layout_marginBottom="8dp" android:gravity="center" android:layout_marginTop="16dp" />
+</LinearLayout></ScrollView>
