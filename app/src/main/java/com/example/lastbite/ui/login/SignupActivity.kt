@@ -46,12 +46,25 @@ class SignupActivity : AppCompatActivity() {
                 pw != confirm.text.toString() -> confirm.error = "비밀번호가 일치하지 않습니다"
                 else -> {
                     val type = if (role.checkedRadioButtonId == R.id.seller) "seller" else "consumer"
-                    if (!DemoAuthStore.register(username, address, pw, type)) {
+                    val signupButton = findViewById<Button>(R.id.signup)
+                    signupButton.isEnabled = false
+                    Thread {
+                        val registered = runCatching { DemoAuthStore.register(this, username, address, pw, type) }
+                        runOnUiThread result@{
+                            if (isFinishing || isDestroyed) return@result
+                            signupButton.isEnabled = true
+                            if (registered.isFailure) {
+                                Toast.makeText(this, "회원정보 저장 실패", Toast.LENGTH_SHORT).show()
+                                return@result
+                            }
+                    if (!registered.getOrDefault(false)) {
                         email.error = "이미 가입된 이메일입니다"
-                        return@setOnClickListener
+                        return@result
                     }
                     Toast.makeText(this, "회원가입 완료! 로그인해 주세요.", Toast.LENGTH_SHORT).show()
                     finish()
+                        }
+                    }.start()
                 }
             }
         }

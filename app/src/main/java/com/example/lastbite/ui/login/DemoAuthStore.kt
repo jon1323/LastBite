@@ -1,14 +1,42 @@
 package com.example.lastbite.ui.login
 
-// 개발 시연 전용: 프로세스 종료 시 계정 삭제. 실제 인증은 서버에서 처리해야 함.
+import android.content.Context
+import android.util.Base64
+import org.json.JSONObject
+import java.security.SecureRandom
+import java.security.MessageDigest
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
+
+// Local demo only; replace with server authentication before production.
 internal object DemoAuthStore {
-    private data class Account(val name: String, val password: String, val role: String)
-    private val accounts = mutableMapOf<String, Account>()
-    fun register(name: String, email: String, password: String, role: String): Boolean {
-        if (accounts.containsKey(email)) return false
-        accounts[email] = Account(name, password, role)
-        return true
+    data class Profile(val name: String, val email: String, val role: String)
+    private fun prefs(context: Context) = context.getSharedPreferences("eh_demo_auth", Context.MODE_PRIVATE)
+    private fun encode(bytes: ByteArray) = Base64.encodeToString(bytes, Base64.NO_WRAP)
+    private fun hash(password: String, salt: ByteArray, algorithm: String): ByteArray {
+        val spec = PBEKeySpec(password.toCharArray(), salt, if (algorithm.endsWith("SHA1")) 1300000 else 600000, 256)
+        return try { SecretKeyFactory.getInstance(algorithm).generateSecret(spec).encoded }
+        finally { spec.clearPassword() }
     }
-    fun login(email: String, password: String): String? =
-        accounts[email]?.takeIf { it.password == password }?.role
+    private fun account(context: Context, email: String): JSONObject? =
+        prefs(context).getString("account:$email", null)?.let { JSONObject(it) }
+    @Synchronized fun register(context: Context, name: String, email: String, password: String, role: String): Boolean {
+        if (account(context, email) != null) return false
+        val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }
+        val algorithm = if (android.os.Build.VERSION.SDK_INT >= 26) "PBKDF2WithHmacSHA256" else "PBKDF2WithHmacSHA1"
+        val data = JSONObject().put("algorithm", algorithm).put("name", name).put("role", role)
+            .put("salt", encode(salt)).put("hash", encode(hash(password, salt, algorithm)))
+        return prefs(context).edit().putString("account:$email", data.toString()).commit()
+    }
+    private var active: Profile? = null
+    fun login(context: Context, email: String, password: String): String? {
+        val data = account(context, email) ?: return null
+        val salt = Base64.decode(data.getString("salt"), Base64.NO_WRAP)
+        if (!MessageDigest.isEqual(hash(password, salt, data.getString("algorithm")), Base64.decode(data.getString("hash"), Base64.NO_WRAP))) return null
+        val role = data.getString("role")
+        active = Profile(data.getString("name"), email, role)
+        return role
+    }
+    fun current(): Profile? = active
+    fun logout() { active = null }
 }

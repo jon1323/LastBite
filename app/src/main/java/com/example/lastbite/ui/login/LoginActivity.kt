@@ -45,14 +45,22 @@ class LoginActivity : AppCompatActivity() {
                 password.error = "비밀번호를 입력하세요"
                 return@setOnClickListener
             }
-            val role = DemoAuthStore.login(address, pw)
+            val loginButton = findViewById<Button>(R.id.login)
+            loginButton.isEnabled = false
+            Thread {
+                val role = runCatching { DemoAuthStore.login(this, address, pw) }.getOrNull()
+                runOnUiThread result@{
+                    if (isFinishing || isDestroyed) return@result
+                    loginButton.isEnabled = true
             if (role == null) {
                 Toast.makeText(this, "이메일 또는 비밀번호가 일치하지 않습니다.", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
+                return@result
             }
             val destination = if (role == "seller") SellerActivity::class.java else HomeActivity::class.java
             startActivity(Intent(this, destination))
             finish()
+                }
+            }.start()
         }
     }
 }
