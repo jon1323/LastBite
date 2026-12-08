@@ -1,0 +1,36 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/lastbite_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="8dp">
+        <ImageButton android:id="@+id/btnBack" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_my_back" android:contentDescription="뒤로가기" />
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="마이페이지" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/lastbite_text" />
+        <ImageButton android:id="@+id/btnSettings" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_my_settings" android:contentDescription="내 정보" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/progressMyPage" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center" android:visibility="gone" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+                <TextView android:id="@+id/tvMemberName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="회원 정보 확인 중..." android:textColor="@color/lastbite_text" android:textSize="25sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvMemberRole" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvMemberEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="14sp" android:textColor="@color/lastbite_text_secondary" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/layoutSeller" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingBottom="12dp" android:visibility="gone">
+                <TextView android:id="@+id/btnMyStore" android:layout_width="0dp" android:layout_weight="1" android:layout_height="88dp" android:gravity="center" android:paddingTop="12dp" android:paddingBottom="12dp" android:drawableTop="@drawable/ic_my_store" android:drawablePadding="8dp" android:background="?attr/selectableItemBackground" android:focusable="true" android:text="매장 정보" android:textColor="@color/lastbite_text" android:textSize="13sp" />
+                <TextView android:id="@+id/btnProductRegister" android:layout_width="0dp" android:layout_weight="1" android:layout_height="88dp" android:gravity="center" android:paddingTop="12dp" android:paddingBottom="12dp" android:drawableTop="@drawable/ic_my_register" android:drawablePadding="8dp" android:background="?attr/selectableItemBackground" android:focusable="true" android:text="상품 등록" android:textColor="@color/lastbite_text" android:textSize="13sp" />
+                <TextView android:id="@+id/btnMyProducts" android:layout_width="0dp" android:layout_weight="1" android:layout_height="88dp" android:gravity="center" android:paddingTop="12dp" android:paddingBottom="12dp" android:drawableTop="@drawable/ic_my_products" android:drawablePadding="8dp" android:background="?attr/selectableItemBackground" android:focusable="true" android:text="내 상품" android:textColor="@color/lastbite_text" android:textSize="13sp" />
+                <TextView android:id="@+id/btnSellerReservations" android:layout_width="0dp" android:layout_weight="1" android:layout_height="88dp" android:gravity="center" android:paddingTop="12dp" android:paddingBottom="12dp" android:drawableTop="@drawable/ic_reservation" android:drawablePadding="8dp" android:background="?attr/selectableItemBackground" android:focusable="true" android:text="판매 예약" android:textColor="@color/lastbite_text" android:textSize="13sp" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/layoutConsumer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="12dp" android:visibility="gone">
+                <TextView android:id="@+id/btnReservationHistory" android:layout_width="0dp" android:layout_weight="1" android:layout_height="88dp" android:gravity="center" android:paddingTop="12dp" android:paddingBottom="12dp" android:drawableTop="@drawable/ic_reservation" android:drawablePadding="8dp" android:background="?attr/selectableItemBackground" android:focusable="true" android:text="예약 내역" android:textColor="@color/lastbite_text" android:textSize="13sp" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="8dp" android:background="@color/lastbite_surface" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="계정 관리" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/lastbite_text" android:layout_marginBottom="8dp" />
+                <LinearLayout android:id="@+id/btnMyInfo" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:background="?attr/selectableItemBackground" android:focusable="true">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="내 정보 확인" android:textSize="16sp" android:textColor="@color/lastbite_text" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textSize="24sp" android:textColor="@color/lastbite_text_secondary" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/lastbite_border" />
+                <TextView android:id="@+id/btnLogout" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:background="?attr/selectableItemBackground" android:focusable="true" android:text="로그아웃" android:textSize="16sp" android:textColor="@color/lastbite_accent" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
