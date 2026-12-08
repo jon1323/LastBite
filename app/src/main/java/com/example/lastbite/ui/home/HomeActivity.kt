@@ -1,4 +1,3 @@
-
 package com.example.lastbite.ui.home
 
 import android.Manifest
@@ -9,6 +8,7 @@ import android.location.Address
 import android.location.Geocoder
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
@@ -18,16 +18,26 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.lastbite.R
-import com.example.lastbite.data.model.Product
+import com.example.lastbite.data.model.MemberRole
+import com.example.lastbite.data.model.MemberStatus
+import com.example.lastbite.data.repository.AuthRepository
+import com.example.lastbite.data.repository.ProductRepository
+import com.example.lastbite.ui.login.LoginActivity
+import com.example.lastbite.ui.mypage.MyPageActivity
 import com.example.lastbite.ui.product.ProductDetailActivity
 import com.example.lastbite.ui.reservation.ReservationActivity
+import com.example.lastbite.ui.nearby.NearbyActivity
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.util.Locale
 
 class HomeActivity : AppCompatActivity() {
@@ -36,7 +46,7 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var rvProducts: RecyclerView
     private lateinit var etSearch: EditText
     private lateinit var tvLocation: TextView
-
+    private lateinit var tvProductMessage: TextView
     private lateinit var productAdapter: ProductAdapter
 
     // 카테고리
@@ -46,20 +56,26 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var categoryCafe: TextView
     private lateinit var categoryEtc: TextView
 
-    // 검색 및 필터링
+    // Repository
+    private lateinit var authRepository: AuthRepository
+    private val productRepository = ProductRepository()
+
+    // 회원 정보
+    private var currentRole: MemberRole? = null
+    private var sessionCheckJob: Job? = null
+
+    // 상품 검색 및 필터링
     private var selectedCategory = "전체"
     private var searchKeyword = ""
-
-    private val productList = mutableListOf<Product>()
+    private var productLoadJob: Job? = null
 
     // 위치 정보
     private lateinit var fusedLocationClient:
             FusedLocationProviderClient
 
-    private var currentLatitude: Double? = null
-    private var currentLongitude: Double? = null
+    private var locationTokenSource:
+            CancellationTokenSource? = null
 
-    private var locationTokenSource: CancellationTokenSource? = null
     private var locationRequestId = 0
 
     // 위치 권한 요청 결과
@@ -69,10 +85,14 @@ class HomeActivity : AppCompatActivity() {
         ) { permissions ->
 
             val fineLocationGranted =
-                permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true
+                permissions[
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                ] == true
 
             val coarseLocationGranted =
-                permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+                permissions[
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                ] == true
 
             if (fineLocationGranted || coarseLocationGranted) {
 
@@ -82,27 +102,39 @@ class HomeActivity : AppCompatActivity() {
 
                 tvLocation.text = "위치 설정"
 
-                Toast.makeText(
-                    this,
-                    "현재 위치를 확인하려면 위치 권한이 필요합니다.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                showMessage(
+                    "현재 지역을 확인하려면 위치 권한이 필요합니다."
+                )
             }
         }
 
+    // ========================================
+    // Activity 초기화
+    // ========================================
+
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_home)
 
+        authRepository = AuthRepository(applicationContext)
+
         setupWindowInsets()
         initViews()
-        loadProducts()
         setupRecyclerView()
         setupSearch()
         setupCategories()
         setupBottomNavigation()
         setupLocation()
+    }
+
+    override fun onResume() {
+
+        super.onResume()
+
+        checkMemberSession()
+        loadProducts()
     }
 
     // ========================================
@@ -140,95 +172,14 @@ class HomeActivity : AppCompatActivity() {
         etSearch = findViewById(R.id.etSearch)
         tvLocation = findViewById(R.id.tvLocation)
 
+        tvProductMessage =
+            findViewById(R.id.tvProductMessage)
+
         categoryAll = findViewById(R.id.categoryAll)
         categoryBakery = findViewById(R.id.categoryBakery)
         categoryLunch = findViewById(R.id.categoryLunch)
         categoryCafe = findViewById(R.id.categoryCafe)
         categoryEtc = findViewById(R.id.categoryEtc)
-    }
-
-    // ========================================
-    // 상품 데이터
-    // 추후 Spring Boot API 연동 예정
-    // ========================================
-
-    private fun loadProducts() {
-
-        productList.clear()
-
-        productList.addAll(
-            listOf(
-                Product(
-                    id = 1L,
-                    storeId = 1L,
-                    name = "버터 크루아상 세트",
-                    storeName = "우리동네 베이커리",
-                    category = "베이커리",
-                    description = "당일 생산한 버터 크루아상 세트",
-                    originalPrice = 9000,
-                    discountPrice = 4500,
-                    stock = 3,
-                    deadline = "20:00",
-                    imageUrl = null
-                ),
-
-                Product(
-                    id = 2L,
-                    storeId = 2L,
-                    name = "정성 가득 불고기 도시락",
-                    storeName = "한끼 도시락",
-                    category = "도시락",
-                    description = "불고기와 반찬으로 구성된 도시락",
-                    originalPrice = 9000,
-                    discountPrice = 5400,
-                    stock = 5,
-                    deadline = "21:00",
-                    imageUrl = null
-                ),
-
-                Product(
-                    id = 3L,
-                    storeId = 3L,
-                    name = "닭가슴살 샐러드",
-                    storeName = "그린키친",
-                    category = "기타",
-                    description = "신선한 채소와 닭가슴살 샐러드",
-                    originalPrice = 7000,
-                    discountPrice = 3500,
-                    stock = 2,
-                    deadline = "21:30",
-                    imageUrl = null
-                ),
-
-                Product(
-                    id = 4L,
-                    storeId = 4L,
-                    name = "커피 & 디저트 세트",
-                    storeName = "오늘의 카페",
-                    category = "카페",
-                    description = "커피와 디저트로 구성된 세트",
-                    originalPrice = 8000,
-                    discountPrice = 5600,
-                    stock = 4,
-                    deadline = "22:00",
-                    imageUrl = null
-                ),
-
-                Product(
-                    id = 5L,
-                    storeId = 1L,
-                    name = "마감 빵 모음 세트",
-                    storeName = "우리동네 베이커리",
-                    category = "베이커리",
-                    description = "당일 생산한 베이커리 모음 세트",
-                    originalPrice = 12000,
-                    discountPrice = 6000,
-                    stock = 6,
-                    deadline = "22:00",
-                    imageUrl = null
-                )
-            )
-        )
     }
 
     // ========================================
@@ -238,7 +189,7 @@ class HomeActivity : AppCompatActivity() {
     private fun setupRecyclerView() {
 
         productAdapter = ProductAdapter(
-            productList.toList()
+            emptyList()
         ) { product ->
 
             val intent = Intent(
@@ -252,10 +203,81 @@ class HomeActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // 2열 상품 배치
-        rvProducts.layoutManager = GridLayoutManager(this, 2)
+        rvProducts.layoutManager =
+            GridLayoutManager(this, 2)
 
         rvProducts.adapter = productAdapter
+    }
+
+    // ========================================
+    // 실제 서버 상품 조회
+    // ========================================
+
+    private fun loadProducts(
+        debounce: Boolean = false
+    ) {
+
+        // 이전 상품 조회 요청 취소
+        productLoadJob?.cancel()
+
+        tvProductMessage.visibility = View.VISIBLE
+        tvProductMessage.text = "상품을 불러오는 중..."
+        tvProductMessage.isClickable = false
+
+        productAdapter.updateProducts(emptyList())
+
+        productLoadJob = lifecycleScope.launch {
+
+            // 검색어 입력 시 과도한 API 요청 방지
+            if (debounce) {
+                delay(400)
+            }
+
+            // 위치 제한 없이 전체 상품 조회
+            val result = productRepository.getProducts(
+
+                category = selectedCategory.takeUnless {
+                    it == "전체"
+                },
+
+                keyword = searchKeyword.takeIf {
+                    it.isNotBlank()
+                },
+
+                sort = "LATEST"
+            )
+
+            result.onSuccess { products ->
+
+                productAdapter.updateProducts(products)
+
+                if (products.isEmpty()) {
+
+                    tvProductMessage.text =
+                        "조회된 상품이 없습니다."
+
+                    tvProductMessage.visibility =
+                        View.VISIBLE
+
+                } else {
+
+                    tvProductMessage.visibility =
+                        View.GONE
+                }
+            }
+
+            result.onFailure { error ->
+
+                tvProductMessage.visibility =
+                    View.VISIBLE
+
+                tvProductMessage.text =
+                    "${error.message ?: "상품 조회 실패"}\n" +
+                            "눌러서 다시 시도"
+
+                tvProductMessage.isClickable = true
+            }
+        }
     }
 
     // ========================================
@@ -271,8 +293,16 @@ class HomeActivity : AppCompatActivity() {
                 ?.trim()
                 .orEmpty()
 
-            filterProducts()
+            loadProducts(debounce = true)
         }
+
+        // 상품 조회 실패 시 재시도
+        tvProductMessage.setOnClickListener {
+
+            loadProducts()
+        }
+
+        tvProductMessage.isClickable = false
     }
 
     // ========================================
@@ -297,7 +327,7 @@ class HomeActivity : AppCompatActivity() {
 
                 updateCategoryDesign(view)
 
-                filterProducts()
+                loadProducts()
 
                 rvProducts.scrollToPosition(0)
             }
@@ -307,7 +337,9 @@ class HomeActivity : AppCompatActivity() {
     }
 
     // 카테고리 선택 디자인
-    private fun updateCategoryDesign(selectedView: TextView) {
+    private fun updateCategoryDesign(
+        selectedView: TextView
+    ) {
 
         val categories = listOf(
             categoryAll,
@@ -345,35 +377,6 @@ class HomeActivity : AppCompatActivity() {
     }
 
     // ========================================
-    // 상품 필터링
-    // ========================================
-
-    private fun filterProducts() {
-
-        val filteredProducts = productList.filter { product ->
-
-            val matchesCategory =
-                selectedCategory == "전체" ||
-                        product.category == selectedCategory
-
-            val matchesSearch =
-                searchKeyword.isBlank() ||
-                        product.name.contains(
-                            searchKeyword,
-                            ignoreCase = true
-                        ) ||
-                        product.storeName.contains(
-                            searchKeyword,
-                            ignoreCase = true
-                        )
-
-            matchesCategory && matchesSearch
-        }
-
-        productAdapter.updateProducts(filteredProducts)
-    }
-
-    // ========================================
     // 하단 내비게이션
     // ========================================
 
@@ -388,6 +391,16 @@ class HomeActivity : AppCompatActivity() {
         val navMyPage =
             findViewById<TextView>(R.id.navMyPage)
 
+        val navNearby =
+            findViewById<TextView>(R.id.navNearby)
+
+        navNearby.setOnClickListener {
+            startActivity(
+                Intent(this, NearbyActivity::class.java)
+            )
+        }
+
+        // 홈
         navHome.setOnClickListener {
 
             selectedCategory = "전체"
@@ -397,28 +410,53 @@ class HomeActivity : AppCompatActivity() {
 
             updateCategoryDesign(categoryAll)
 
-            filterProducts()
+            loadProducts()
 
             rvProducts.scrollToPosition(0)
         }
 
+        // 예약 내역
         navReservation.setOnClickListener {
 
-            val intent = Intent(
-                this,
-                ReservationActivity::class.java
-            )
+            when (currentRole) {
 
-            startActivity(intent)
+                MemberRole.CONSUMER -> {
+
+                    startActivity(
+                        Intent(
+                            this,
+                            ReservationActivity::class.java
+                        )
+                    )
+                }
+
+                MemberRole.SELLER -> {
+
+                    showMessage(
+                        "판매 예약 관리 기능은 준비 중입니다."
+                    )
+                }
+
+                null -> {
+
+                    checkMemberSession()
+
+                    showMessage(
+                        "회원 정보를 확인하고 있습니다."
+                    )
+                }
+            }
         }
 
+        // 마이페이지
         navMyPage.setOnClickListener {
 
-            Toast.makeText(
-                this,
-                "마이페이지는 준비 중입니다.",
-                Toast.LENGTH_SHORT
-            ).show()
+            startActivity(
+                Intent(
+                    this,
+                    MyPageActivity::class.java
+                )
+            )
         }
     }
 
@@ -429,15 +467,15 @@ class HomeActivity : AppCompatActivity() {
     private fun setupLocation() {
 
         fusedLocationClient =
-            LocationServices.getFusedLocationProviderClient(this)
+            LocationServices
+                .getFusedLocationProviderClient(this)
 
-        // 지역명 클릭 시 현재 위치 다시 조회
+        // 지역명 클릭 시 위치 다시 조회
         tvLocation.setOnClickListener {
 
             checkLocationPermission()
         }
 
-        // 홈 화면 진입 시 현재 위치 확인
         checkLocationPermission()
     }
 
@@ -475,7 +513,8 @@ class HomeActivity : AppCompatActivity() {
     }
 
     // ========================================
-    // 현재 위치 좌표 가져오기
+    // 현재 위치 좌표 조회
+    // 지역명 표시 용도로만 사용
     // ========================================
 
     @SuppressLint("MissingPermission")
@@ -494,18 +533,18 @@ class HomeActivity : AppCompatActivity() {
             ) == PackageManager.PERMISSION_GRANTED
 
         if (!fineLocationGranted && !coarseLocationGranted) {
+
             tvLocation.text = "위치 설정"
+
             return
         }
 
         tvLocation.text = "위치 확인 중..."
 
-        currentLatitude = null
-        currentLongitude = null
-
         locationTokenSource?.cancel()
 
         val tokenSource = CancellationTokenSource()
+
         locationTokenSource = tokenSource
 
         val requestId = ++locationRequestId
@@ -521,17 +560,16 @@ class HomeActivity : AppCompatActivity() {
             fusedLocationClient.getCurrentLocation(
                 priority,
                 tokenSource.token
-            ).addOnSuccessListener(this) { location ->
+            ).addOnSuccessListener { location ->
 
                 if (!isLocationRequestValid(requestId)) {
+
                     return@addOnSuccessListener
                 }
 
                 if (location != null) {
 
-                    currentLatitude = location.latitude
-                    currentLongitude = location.longitude
-
+                    // 좌표를 지역명으로 변환
                     getAddressFromLocation(
                         location.latitude,
                         location.longitude,
@@ -546,7 +584,7 @@ class HomeActivity : AppCompatActivity() {
                     )
                 }
 
-            }.addOnFailureListener(this) {
+            }.addOnFailureListener {
 
                 showLocationError(
                     requestId,
@@ -584,11 +622,15 @@ class HomeActivity : AppCompatActivity() {
             return
         }
 
-        val geocoder = Geocoder(this, Locale.KOREA)
+        val geocoder = Geocoder(
+            this,
+            Locale.KOREA
+        )
 
         try {
 
-            if (Build.VERSION.SDK_INT >=
+            if (
+                Build.VERSION.SDK_INT >=
                 Build.VERSION_CODES.TIRAMISU
             ) {
 
@@ -605,7 +647,11 @@ class HomeActivity : AppCompatActivity() {
 
                             runOnUiThread {
 
-                                if (isLocationRequestValid(requestId)) {
+                                if (
+                                    isLocationRequestValid(
+                                        requestId
+                                    )
+                                ) {
 
                                     displayLocationAddress(
                                         addresses.firstOrNull()
@@ -645,7 +691,11 @@ class HomeActivity : AppCompatActivity() {
 
                         runOnUiThread {
 
-                            if (isLocationRequestValid(requestId)) {
+                            if (
+                                isLocationRequestValid(
+                                    requestId
+                                )
+                            ) {
 
                                 displayLocationAddress(
                                     addresses?.firstOrNull()
@@ -680,13 +730,15 @@ class HomeActivity : AppCompatActivity() {
     // 현재 지역명 표시
     // ========================================
 
-    private fun displayLocationAddress(address: Address?) {
+    private fun displayLocationAddress(
+        address: Address?
+    ) {
 
         if (isFinishing || isDestroyed) return
 
         if (address == null) {
 
-            tvLocation.text = "주소 확인 실패"
+            tvLocation.text = "현재 위치"
 
             return
         }
@@ -740,10 +792,7 @@ class HomeActivity : AppCompatActivity() {
                 requestId == locationRequestId
     }
 
-    // ========================================
     // 위치 조회 실패 처리
-    // ========================================
-
     private fun showLocationError(
         requestId: Int,
         message: String
@@ -752,6 +801,105 @@ class HomeActivity : AppCompatActivity() {
         if (!isLocationRequestValid(requestId)) return
 
         tvLocation.text = "위치 다시 확인"
+
+        showMessage(message)
+    }
+
+    // ========================================
+    // 회원 로그인 세션 확인
+    // ========================================
+
+    private fun checkMemberSession() {
+
+        // 중복 회원 조회 방지
+        sessionCheckJob?.cancel()
+
+        currentRole = null
+
+        sessionCheckJob = lifecycleScope.launch {
+
+            val result =
+                authRepository.restoreSession()
+
+            result.onSuccess { member ->
+
+                if (member.status != MemberStatus.ACTIVE) {
+
+                    moveToLogin()
+
+                } else {
+
+                    currentRole = member.role
+
+                    val navReservation =
+                        findViewById<TextView>(
+                            R.id.navReservation
+                        )
+
+                    navReservation.text =
+                        if (member.role == MemberRole.SELLER) {
+                            "판매 예약"
+                        } else {
+                            "예약 내역"
+                        }
+                }
+            }
+
+            result.onFailure { error ->
+
+                val statusCode =
+                    (error as? AuthRepository.AuthApiException)
+                        ?.statusCode
+
+                if (
+                    statusCode == 401 ||
+                    statusCode == 403 ||
+                    !authRepository.isLoggedIn()
+                ) {
+
+                    moveToLogin()
+
+                } else {
+
+                    showMessage(
+                        "회원 정보를 확인하지 못했습니다."
+                    )
+                }
+            }
+        }
+    }
+
+    // ========================================
+    // 로그인 화면 이동
+    // ========================================
+
+    private fun moveToLogin() {
+
+        productLoadJob?.cancel()
+
+        currentRole = null
+
+        authRepository.logout()
+
+        val intent = Intent(
+            this,
+            LoginActivity::class.java
+        )
+
+        intent.flags =
+            Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+        startActivity(intent)
+
+        finish()
+    }
+
+    // ========================================
+    // 안내 메시지
+    // ========================================
+
+    private fun showMessage(message: String) {
 
         Toast.makeText(
             this,
@@ -769,6 +917,10 @@ class HomeActivity : AppCompatActivity() {
         locationRequestId++
 
         locationTokenSource?.cancel()
+
+        productLoadJob?.cancel()
+
+        sessionCheckJob?.cancel()
 
         super.onDestroy()
     }

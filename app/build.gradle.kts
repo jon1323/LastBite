@@ -1,4 +1,3 @@
-
 import java.util.Properties
 
 plugins {
@@ -21,6 +20,12 @@ val localProperties = Properties().apply {
 val lastBiteApiUrl =
     localProperties.getProperty("LASTBITE_API_URL", "").trim()
 
+// 카카오맵 JavaScript 키
+val kakaoJavascriptKey =
+    localProperties.getProperty(
+        "KAKAO_JAVASCRIPT_KEY", ""
+    ).trim()
+
 android {
 
     namespace = "com.example.lastbite"
@@ -38,6 +43,13 @@ android {
 
         testInstrumentationRunner =
             "androidx.test.runner.AndroidJUnitRunner"
+
+        // 카카오맵 앱 키 설정
+        buildConfigField(
+            "String",
+            "KAKAO_JAVASCRIPT_KEY",
+            "\"$kakaoJavascriptKey\""
+        )
 
         // API 서버 주소 설정
         buildConfigField(
@@ -122,6 +134,7 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-location:21.3.0")
 
+
     // ========================================
     // 테스트 라이브러리
     // ========================================
@@ -131,4 +144,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
 
     androidTestImplementation(libs.androidx.espresso.core)
+
+    implementation("com.google.zxing:core:3.5.3")
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
 }

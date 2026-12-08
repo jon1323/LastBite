@@ -1,16 +1,58 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="LastBite"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#FFFFFF" android:fitsSystemWindows="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="#FFFFFF">
+    <Button android:id="@+id/btnDetailBack" android:layout_width="48dp" android:layout_height="48dp" android:text="‹" android:backgroundTint="#FFFFFF" android:textColor="#222222" android:textSize="34sp" android:padding="0dp" android:minWidth="0dp" android:minHeight="0dp" android:stateListAnimator="@null" android:contentDescription="뒤로 가기" />
+    <TextView android:id="@+id/tvDetailTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="0dp" android:text="상품 상세" android:textSize="18sp" android:textColor="#222222" android:textStyle="bold" />
+  </LinearLayout>
+  <TextView android:id="@+id/tvDetailMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="6dp" android:text="상품 정보를 불러오는 중..." android:textSize="16sp" android:textColor="#222222" />
+  <Button android:id="@+id/btnDetailRetry" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="다시 시도" android:backgroundTint="#356B45" android:textColor="#FFFFFF" />
+  <ScrollView android:id="@+id/detailBody" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#FFFFFF" android:padding="0dp" android:layout_marginBottom="0dp">
+        <ImageView android:id="@+id/ivDetailPhoto" android:layout_width="match_parent" android:layout_height="240dp" android:background="#F4F5F6" android:scaleType="fitCenter" android:contentDescription="상품 사진" android:tag="photo" />
+        <TextView android:id="@+id/tvDetailPhotoCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="10dp" android:text="" android:textSize="16sp" android:textColor="#757575" android:gravity="center" />
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#FFFFFF" android:padding="0dp" android:layout_marginBottom="0dp">
+        <TextView android:id="@+id/tvDetailCategory" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="0dp" android:text="" android:textSize="14sp" android:textColor="#757575" android:layout_marginTop="8dp" android:layout_marginBottom="6dp" />
+        <TextView android:id="@+id/tvDetailName" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="0dp" android:text="" android:textSize="24sp" android:textColor="#222222" android:textStyle="bold" android:layout_marginBottom="10dp" />
+        <TextView android:id="@+id/tvDetailOriginal" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="0dp" android:text="" android:textSize="14sp" android:textColor="#757575" />
+        <TextView android:id="@+id/tvDetailPrice" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="0dp" android:text="" android:textSize="24sp" android:textColor="#222222" android:textStyle="bold" android:layout_marginTop="4dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="10dp">
+          <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="남은 재고" android:textColor="#555555" android:textSize="14sp" />
+          <TextView android:id="@+id/tvDetailStock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="0dp" android:text="" android:textSize="14sp" android:textColor="#222222" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="10dp">
+          <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="픽업 마감" android:textColor="#555555" android:textSize="14sp" />
+          <TextView android:id="@+id/tvDetailDeadline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="0dp" android:text="" android:textSize="14sp" android:textColor="#222222" android:textStyle="bold" />
+        </LinearLayout>
+      </LinearLayout>
+      <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E8E8E8" android:layout_marginTop="16dp" android:layout_marginBottom="16dp" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#FFFFFF" android:padding="0dp" android:layout_marginBottom="0dp">
+        <TextView android:id="@+id/tvDescriptionTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="0dp" android:text="상품 설명" android:textSize="16sp" android:textColor="#222222" android:textStyle="bold" android:layout_marginBottom="8dp" />
+        <TextView android:id="@+id/tvDetailDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="0dp" android:text="" android:textSize="15sp" android:textColor="#222222" android:layout_marginBottom="8dp" />
+      </LinearLayout>
+      <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E8E8E8" android:layout_marginTop="16dp" android:layout_marginBottom="16dp" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#FFFFFF" android:padding="0dp" android:layout_marginBottom="0dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
+          <TextView android:id="@+id/tvStoreTitle" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="매장 정보" android:textSize="16sp" android:textColor="#222222" android:textStyle="bold" />
+          <TextView android:id="@+id/btnDetailMap" android:layout_width="wrap_content" android:layout_height="48dp" android:gravity="center" android:paddingHorizontal="12dp" android:text="지도 보기" android:textSize="13sp" android:textColor="@color/lastbite_primary" android:drawableStart="@drawable/ic_store_map_pin" android:drawablePadding="5dp" android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" />
+        </LinearLayout>
+        <TextView android:id="@+id/tvDetailStore" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="0dp" android:text="" android:textSize="16sp" android:textColor="#222222" android:textStyle="bold" android:layout_marginBottom="8dp" />
+        <TextView android:id="@+id/tvDetailAddress" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="0dp" android:text="" android:textSize="14sp" android:textColor="#757575" android:layout_marginBottom="8dp" />
+      </LinearLayout>
+    </LinearLayout>
+  </ScrollView>
+  <LinearLayout android:id="@+id/detailBottom" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#FFFFFF" android:padding="16dp" android:visibility="gone" android:elevation="6dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+      <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="예약 수량" android:textColor="#555555" android:textSize="14sp" />
+      <Button android:id="@+id/btnDetailMinus" android:layout_width="44dp" android:layout_height="44dp" android:text="−" android:backgroundTint="#E4EFE5" android:textColor="#356B45" android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp" android:textSize="20sp" android:stateListAnimator="@null" />
+      <TextView android:id="@+id/tvDetailQuantity" android:layout_width="44dp" android:layout_height="44dp" android:gravity="center" android:textSize="20sp" android:textColor="#222222" />
+      <Button android:id="@+id/btnDetailPlus" android:layout_width="44dp" android:layout_height="44dp" android:text="+" android:backgroundTint="#E4EFE5" android:textColor="#356B45" android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp" android:textSize="20sp" android:stateListAnimator="@null" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp" android:layout_marginBottom="8dp">
+      <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="총 예약 금액" android:textColor="#555555" android:textSize="14sp" />
+      <TextView android:id="@+id/tvDetailTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="0dp" android:text="" android:textSize="22sp" android:textColor="#222222" android:textStyle="bold" />
+    </LinearLayout>
+    <Button android:id="@+id/btnDetailReserve" android:layout_width="match_parent" android:layout_height="52dp" android:text="예약하기" android:backgroundTint="#356B45" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+  </LinearLayout>
 </LinearLayout>

@@ -10,7 +10,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -28,10 +28,18 @@
             android:name=".ui.login.SignupActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.nearby.NearbyActivity"
+            android:exported="false" />
         <!-- 소비자 메인 화면 -->
         <activity
             android:name=".ui.home.HomeActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.store.StoreActivity"
+            android:exported="false" />
+
 
         <!-- 상품 상세 화면 -->
         <activity
@@ -56,6 +64,11 @@
         <!-- 판매자 픽업 처리 화면 -->
         <activity
             android:name=".ui.seller.PickupActivity"
+            android:exported="false" />
+
+        <!-- 마이페이지 -->
+        <activity
+            android:name=".ui.mypage.MyPageActivity"
             android:exported="false" />
 
         <!-- 앱 시작 화면 -->

@@ -1,16 +1,14 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="LastBite"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#F4F5F6">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:background="#FFFFFF" android:paddingHorizontal="12dp">
+        <Button android:id="@+id/btnSellerBack" android:layout_width="48dp" android:layout_height="48dp" android:text="‹" android:textSize="26sp" android:contentDescription="뒤로" android:backgroundTint="#FFFFFF" android:textColor="#222222"/>
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="내 상품 관리" android:textColor="#222222" android:textSize="20sp" android:textStyle="bold"/>
+        <Button android:id="@+id/btnSellerRefresh" android:layout_width="wrap_content" android:layout_height="48dp" android:text="새로고침" android:backgroundTint="#E4EFE5" android:textColor="#356B45"/>
+    </LinearLayout>
+    <TextView android:id="@+id/tvSellerSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:textColor="#356B45" android:textSize="16sp" android:textStyle="bold"/>
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none"><LinearLayout android:id="@+id/sellerFilters" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="16dp" android:orientation="horizontal"/></HorizontalScrollView>
+    <ProgressBar android:id="@+id/sellerProgress" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center" android:visibility="gone"/>
+    <TextView android:id="@+id/tvSellerMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:gravity="center" android:textColor="#757575" android:visibility="gone"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true"><LinearLayout android:id="@+id/sellerProducts" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp"/></ScrollView>
+    <Button android:id="@+id/btnSellerAdd" android:layout_width="match_parent" android:layout_height="56dp" android:layout_margin="16dp" android:text="+ 상품 등록" android:textColor="#FFFFFF" android:backgroundTint="#356B45"/>
 </LinearLayout>

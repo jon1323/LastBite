@@ -1,0 +1,15 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/lastbite_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <TextView android:id="@+id/btnBack" android:layout_width="48dp" android:layout_height="match_parent" android:gravity="center" android:text="‹" android:textSize="32sp" android:contentDescription="뒤로 가기" android:textColor="@color/lastbite_text" android:background="?attr/selectableItemBackground" />
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="주변 상품" android:textStyle="bold" android:textSize="20sp" android:textColor="@color/lastbite_text" />
+        <View android:layout_width="48dp" android:layout_height="1dp" />
+    </LinearLayout>
+    <TextView android:id="@+id/tvMapStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:gravity="center" android:text="지도를 불러오는 중..." android:textColor="@color/lastbite_text_secondary" />
+    <WebView
+        android:id="@+id/mapContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView android:id="@+id/btnCurrentLocation" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center" android:text="현재 위치로 이동" android:textColor="@color/lastbite_primary" android:textStyle="bold" android:background="?attr/selectableItemBackground" />
+</LinearLayout>

@@ -13,6 +13,8 @@ import com.example.lastbite.R
 import com.example.lastbite.data.model.Product
 import java.text.NumberFormat
 import java.util.Locale
+import java.text.SimpleDateFormat
+import java.util.TimeZone
 
 class ProductAdapter(
     private var products: List<Product>,
@@ -80,15 +82,7 @@ class ProductAdapter(
         holder.tvStoreName.text = product.storeName
         holder.tvProductName.text = product.name
 
-        // 할인율 계산
-        val discountRate = if (product.originalPrice > 0) {
-            ((product.originalPrice - product.discountPrice)
-                .toDouble() / product.originalPrice * 100).toInt()
-        } else {
-            0
-        }
-
-        holder.tvDiscountRate.text = "${discountRate}%"
+        holder.tvDiscountRate.text = "${product.discountRate}%"
 
         // 할인 가격
         holder.tvDiscountPrice.text =
@@ -105,15 +99,40 @@ class ProductAdapter(
 
         // 판매 마감 시간
         holder.tvDeadline.text =
-            "마감 ${product.deadline}"
+            formatDeadline(product.deadline)
 
         // 남은 재고
         holder.tvStock.text =
-            "남은 수량 ${product.stock}개"
+            "${numberFormat.format(product.stock)}개 남았어요"
 
         // 상품 클릭
         holder.itemView.setOnClickListener {
             onItemClick(product)
+        }
+    }
+
+    private fun formatDeadline(value: String): String {
+        // 서버의 ISO-8601 시간(UTC 또는 offset)을 한국 시간으로 변환.
+        // 초 미만은 표시하지 않으며 API 24에서도 동작한다.
+        val match = Regex("""^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.\d{1,9})?(Z|[+-]\d{2}:\d{2})$""")
+            .matchEntire(value) ?: return "마감 시간 확인 필요"
+        return try {
+            val parser = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", Locale.US)
+            parser.isLenient = false
+            val date = parser.parse(match.groupValues[1] + match.groupValues[2])
+                ?: return "마감 시간 확인 필요"
+            val formatter = SimpleDateFormat("M/d HH:mm", Locale.KOREA)
+            formatter.timeZone = TimeZone.getTimeZone("Asia/Seoul")
+            val dayFormatter = SimpleDateFormat("yyyy-MM-dd", Locale.KOREA)
+            dayFormatter.timeZone = formatter.timeZone
+            val formatted = formatter.format(date)
+            if (dayFormatter.format(date) == dayFormatter.format(java.util.Date())) {
+                "오늘 ${formatted.substringAfter(' ')} 마감"
+            } else {
+                "$formatted 마감"
+            }
+        } catch (e: java.text.ParseException) {
+            "마감 시간 확인 필요"
         }
     }
 

@@ -1,16 +1,58 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="LastBite"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
+<?xml version='1.0' encoding='UTF-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#F4F5F6">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:background="#FFFFFF">
+        <Button android:id="@+id/btnBack" android:layout_width="48dp" android:layout_height="48dp" android:text="‹" android:textSize="26sp" android:backgroundTint="#FFFFFF" android:textColor="#222222" android:contentDescription="뒤로"/>
+        <TextView android:id="@+id/tvRegisterTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="상품 등록" android:textSize="20sp" android:textStyle="bold" android:textColor="#222222"/>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:layout_marginBottom="12dp" android:background="#FFFFFF" android:tag="registerCard">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="매장 및 사진" android:textSize="18sp" android:textColor="#356B45" android:textStyle="bold" android:layout_marginTop="0dp" android:layout_marginBottom="16dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="판매 매장" android:textSize="14sp" android:textColor="#222222"/>
+                <Spinner android:id="@+id/spStore" android:layout_width="match_parent" android:layout_height="52dp" android:backgroundTint="#356B45" android:layout_marginBottom="12dp"/>
+                <Button android:id="@+id/btnPhotos" android:layout_width="match_parent" android:layout_height="52dp" android:text="사진 추가 (최대 5장)" android:textAllCaps="false" android:backgroundTint="#E4EFE5" android:textColor="#356B45"/>
+                <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:id="@+id/photoRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal"/>
+                </HorizontalScrollView>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:layout_marginBottom="12dp" android:background="#FFFFFF" android:tag="registerCard">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="상품 정보" android:textSize="18sp" android:textColor="#356B45" android:textStyle="bold" android:layout_marginTop="0dp" android:layout_marginBottom="16dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="상품명" android:textSize="14sp" android:textColor="#222222"/>
+                <EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:hint="상품명을 입력하세요" android:inputType="text" android:padding="12dp" android:textSize="15sp" android:textColor="#222222" android:textColorHint="#757575" android:maxLength="100" android:singleLine="true" android:background="#F4F5F6" android:tag="registerField" android:layout_marginTop="6dp" android:layout_marginBottom="14dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="카테고리" android:textSize="14sp" android:textColor="#222222"/>
+                <Spinner android:id="@+id/spCategory" android:layout_width="match_parent" android:layout_height="52dp" android:spinnerMode="dropdown" android:backgroundTint="#356B45" android:layout_marginBottom="12dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="상세 설명 (선택)" android:textSize="14sp" android:textColor="#222222"/>
+                <EditText android:id="@+id/etDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="80dp" android:hint="상품에 대해 설명해 주세요" android:inputType="textMultiLine" android:padding="12dp" android:textSize="15sp" android:textColor="#222222" android:textColorHint="#757575" android:maxLength="2000" android:minLines="2" android:gravity="top|start" android:background="#F4F5F6" android:tag="registerField" android:layout_marginTop="6dp" android:layout_marginBottom="4dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0 / 2000" android:textSize="12sp" android:textColor="#757575" android:id="@+id/tvCount" android:gravity="end"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:layout_marginBottom="12dp" android:background="#FFFFFF" android:tag="registerCard">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="판매 정보" android:textSize="18sp" android:textColor="#356B45" android:textStyle="bold" android:layout_marginTop="0dp" android:layout_marginBottom="16dp"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="10dp">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="정상 가격" android:textSize="14sp" android:textColor="#222222"/>
+                        <EditText android:id="@+id/etOriginal" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:hint="원" android:inputType="number" android:padding="12dp" android:textSize="15sp" android:textColor="#222222" android:textColorHint="#757575" android:maxLength="10" android:background="#F4F5F6" android:tag="registerField" android:layout_marginTop="6dp" android:layout_marginBottom="14dp"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="할인 가격" android:textSize="14sp" android:textColor="#222222"/>
+                        <EditText android:id="@+id/etDiscount" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp" android:hint="원" android:inputType="number" android:padding="12dp" android:textSize="15sp" android:textColor="#222222" android:textColorHint="#757575" android:maxLength="10" android:background="#F4F5F6" android:tag="registerField" android:layout_marginTop="6dp" android:layout_marginBottom="14dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="할인율 0%" android:textSize="16sp" android:textColor="#356B45" android:id="@+id/tvRate" android:textStyle="bold" android:background="#E4EFE5" android:tag="registerRate" android:padding="14dp" android:layout_marginTop="4dp" android:layout_marginBottom="24dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="판매 수량" android:textSize="14sp" android:textColor="#222222"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                    <Button android:id="@+id/btnMinus" android:layout_width="52dp" android:layout_height="52dp" android:text="−" android:backgroundTint="#E4EFE5" android:textColor="#356B45"/>
+                    <EditText android:id="@+id/etStock" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:gravity="center" android:inputType="number" android:maxLength="10" android:text="1" android:background="#F4F5F6" android:tag="registerField" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp"/>
+                    <Button android:id="@+id/btnPlus" android:layout_width="52dp" android:layout_height="52dp" android:text="+" android:backgroundTint="#E4EFE5" android:textColor="#356B45"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:layout_marginBottom="12dp" android:background="#FFFFFF" android:tag="registerCard">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="마감 시간" android:textSize="18sp" android:textColor="#356B45" android:textStyle="bold" android:layout_marginTop="0dp" android:layout_marginBottom="16dp"/>
+                <Button android:id="@+id/btnDate" android:layout_width="match_parent" android:layout_height="52dp" android:text="날짜 선택" android:textAllCaps="false" android:backgroundTint="#E4EFE5" android:textColor="#356B45" android:layout_marginBottom="8dp"/>
+                <Button android:id="@+id/btnTime" android:layout_width="match_parent" android:layout_height="52dp" android:text="시간 선택" android:textAllCaps="false" android:backgroundTint="#E4EFE5" android:textColor="#356B45" android:layout_marginBottom="8dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="예약 및 픽업은 설정한 마감 시간까지 가능합니다." android:textSize="13sp" android:textColor="#222222"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="13sp" android:textColor="#222222" android:id="@+id/tvMessage"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <Button android:id="@+id/btnRegister" android:layout_width="match_parent" android:layout_height="56dp" android:layout_margin="16dp" android:backgroundTint="#356B45" android:textColor="#FFFFFF" android:text="상품 등록" android:enabled="false" android:textAllCaps="false" android:textStyle="bold" android:textSize="16sp"/>
 </LinearLayout>
